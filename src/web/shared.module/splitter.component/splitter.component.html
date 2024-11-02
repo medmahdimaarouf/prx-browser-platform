@@ -1,0 +1,20 @@
+<!--<div data-pc-name="splitter" data-pc-section="root" class="p-splitter p-component p-splitter-horizontal">
+  <div tabindex="-1" data-pc-name="splitter" data-pc-section="root" class="p-splitter-panel p-splitter-panel-nested "
+    style="flex-basis: calc(30% - 4px);">
+    <div class="col flex align-items-center justify-content-center "> Panel 1 </div>
+  </div>
+  <div role="separator" tabindex="-1" class="p-splitter-gutter ">
+    <div tabindex="0" class="p-splitter-gutter-handle" aria-orientation="horizontal" style="width: 4px;"></div>
+  </div>
+</div>
+-->
+
+<div class="custom-splitter">
+  <div class="custom-splitter-panel" #panel1>
+    <ng-content select="[left]"></ng-content>
+  </div>
+  <div class="custom-splitter-gutter" (mousedown)="startDragging($event)"></div>
+  <div class="custom-splitter-panel" #panel2>
+    <ng-content select="[right]"></ng-content>
+  </div>
+</div>

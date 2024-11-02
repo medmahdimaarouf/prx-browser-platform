@@ -1,0 +1,11 @@
+
+.custom-splitter {
+  display: flex;
+  height: 100%;
+}
+
+.custom-splitter-gutter {
+  width: 2px;
+  background-color: #ccc;
+  cursor: col-resize;
+}

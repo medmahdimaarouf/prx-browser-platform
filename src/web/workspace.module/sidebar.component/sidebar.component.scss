@@ -1,0 +1,15 @@
+svg.layout-menuitem-icon  {
+  font-size: 1.24rem;
+  width: 23px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.layout-menuitem-icon path {
+  fill: #ffffff; /* Change the fill color to PrimeIcon blue */
+  transition: fill 0.3s ease; /* Add a transition effect */
+}
+
+.layout-menuitem-icon:hover path {
+  fill: #ffffff; /* Change the fill color to PrimeIcon blue */
+}

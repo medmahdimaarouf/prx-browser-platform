@@ -1,0 +1,38 @@
+.stepper {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  margin: 24px 12px;
+  gap: 12px;
+
+  .stepper-nav {
+    list-style-type: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    .stepper-header {
+      position: relative;
+      text-align: center;
+      font-size: 18px;
+    }
+    .stepper-header.active {
+      color: #3B82F6;
+    }
+    .stepper-separator{
+      background-color: #3B82F6;
+      z-index: 1;
+      height: 2px;
+      flex: 1;
+      border-radius: 6px;
+    }
+  }
+
+  .stepper-content {
+    background-color: blue;
+  }
+}
+
+

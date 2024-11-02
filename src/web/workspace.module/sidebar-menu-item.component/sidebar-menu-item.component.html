@@ -1,0 +1,18 @@
+<li class="layout-root-menuitem" (click)="toggleMenu()">
+  <div class="layout-menuitem-root-text">{{title}}</div>
+  <a class="p-element p-ripple" (click)="navigate(link)">
+    <i class="layout-menuitem-icon" [ngClass]="icon"></i>
+    <span class="layout-menuitem-text">{{title}}</span>
+    <i class="pi pi-fw pi-angle-down layout-submenu-toggler"></i>
+    <span class="p-ink"></span>
+  </a>
+  <ul class="ng-trigger" *ngIf="(children || []).length" [ngStyle]="{'display':isToggled?'block':'none','top':offsetTop+'px'}">
+    <li *ngFor="let submenu of children">
+      <a class="p-element p-ripple" (click)="navigate(submenu.link)">
+        <i class="layout-menuitem-icon" [ngClass]="submenu.icon"></i>
+        <span class="layout-menuitem-text">{{submenu.title}}</span>
+        <span class="p-ink"></span>
+      </a>
+  </ul>
+</li>
+<li *ngIf="separated" class="menu-separator"></li>
