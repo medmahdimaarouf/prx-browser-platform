@@ -1,0 +1,36 @@
+<div class="p-tree-wrapper">
+
+  <ul role="tree" class="p-tree-container">
+    <li *ngFor="let group of groups" class="p-treenode">
+      <div role="treeitem" class="p-treenode-content p-treenode-selectable">
+        <button type="button" class="p-ripple p-element p-tree-toggler p-link">
+          <span class="p-tree-toggler-icon pi pi-fw pi-chevron-down"></span>
+        </button>
+        <span class="p-treenode-icon pi pi-folder-open"></span>
+        <span class="p-treenode-label">
+          <span>{{group.path}}</span>
+        </span>
+      </div>
+      <ul role="group" class="p-tree-group p-treenode-children" style="display: block;">
+        <li *ngFor="let task of group.tasks" class="p-treenode p-treenode-leaf " (click)="selectTask(task)">
+          <div role="treeitem" class="p-treenode-content p-treenode-selectable "
+            [ngClass]="{'p-highlight':isSelectedTask(task)}" aria-label="Presentation.pptx">
+            <button type="button" class="p-ripple p-element p-tree-toggler p-link">
+              <span class="p-tree-toggler-icon pi pi-fw pi-chevron-right"></span>
+            </button>
+            <div class="p-checkbox ">
+              <div class="p-checkbox-box" [ngClass]="{'p-highlight':isSelectedTask(task)}">
+                <span class="p-checkbox-icon pi" [ngClass]="{'pi-check':isSelectedTask(task)}"></span>
+              </div>
+            </div>
+            <!--<span class="p-treenode-icon pi pi-check-square"></span>-->
+            <span class="p-treenode-label">
+              <span>{{task.title}}</span>
+            </span>
+          </div>
+        </li>
+        <prx-tasks-group [groups]="group.children" (select)="select.emit($event)"></prx-tasks-group>
+      </ul>
+    </li>
+  </ul>
+</div>

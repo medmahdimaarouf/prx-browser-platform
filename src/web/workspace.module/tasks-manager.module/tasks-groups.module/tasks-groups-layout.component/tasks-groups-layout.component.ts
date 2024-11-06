@@ -1,5 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { TreeNode } from 'primeng/api';
+import { TasksGroup, Task } from '../tasks-group.component/tasks-group.component';
+import { TasksGroupsService } from 'src/web/services/tasks-groups.service/tasks-groups.service';
+import { RouterMap } from '@proxtractor/core';
 
 @Component({
   selector: 'prx-tasks-groups-layout',
@@ -7,99 +10,171 @@ import { TreeNode } from 'primeng/api';
   styleUrls: ['./tasks-groups-layout.component.scss']
 })
 export class TasksGroupsLayoutComponent implements OnInit {
-  taskRunMenu =
-    [
+  @Input() groups: Array<TasksGroup> = new Array();
+  selectedTask: Task | undefined = undefined;
+  constructor(private tasksGroupsService: TasksGroupsService) { }
+
+  ngOnInit(): void {
+    /*
+    this.groups = [
       {
-        label: 'Run now',
+        id: '1',
+        path: '/tasks',
+        title: 'Tasks',
+        children: [
+          {
+            id: '1',
+            path: '/tasks',
+            title: 'Tasks',
+            children: [],
+            tasks: [
+              {
+                id: '1',
+                path: '/tasks/task1',
+                title: 'Task 1'
+              },
+              {
+                id: '2',
+                path: '/tasks/task2',
+                title: 'Task 2'
+              }
+            ]
+          },
+          {
+            id: '2',
+            path: '/projects',
+            title: 'Projects',
+            children: [],
+            tasks: [
+              {
+                id: '3',
+                path: '/projects/project1',
+                title: 'Project 1'
+              },
+              {
+                id: '4',
+                path: '/projects/project2',
+                title: 'Project 2'
+              }
+            ]
+          }
+        ],
+        tasks: [
+          {
+            id: '1',
+            path: '/tasks/task1',
+            title: 'Task 1'
+          },
+          {
+            id: '2',
+            path: '/tasks/task2',
+            title: 'Task 2'
+          }
+        ]
       },
-      { separator: true },
       {
-        label: 'Schedule',
-      },
-    ];
-  tasks: TreeNode[] = [
-    {
+        id: '2',
+        path: '/projects',
+        title: 'Projects',
+        children: [
+          {
+            id: '1',
+            path: '/tasks',
+            title: 'Tasks',
+            children: [
+              {
+                id: '1',
+                path: '/tasks',
+                title: 'Tasks',
+                children: [],
+                tasks: [
+                  {
+                    id: '1',
+                    path: '/tasks/task1',
+                    title: 'Task 1'
+                  },
+                  {
+                    id: '2',
+                    path: '/tasks/task2',
+                    title: 'Task ttile of mukti'
+                  }
+                ]
+              },
+              {
+                id: '2',
+                path: '/projects',
+                title: 'Projects',
+                children: [],
+                tasks: [
+                  {
+                    id: '3',
+                    path: '/projects/project1',
+                    title: 'Project 1'
+                  },
+                  {
+                    id: '4',
+                    path: '/projects/project2',
+                    title: 'Project 2'
+                  }
+                ]
+              }
+            ],
+            tasks: [
+              {
+                id: '1',
+                path: '/tasks/task1',
+                title: 'Task 1'
+              },
+              {
+                id: '2',
+                path: '/tasks/task2',
+                title: 'Task 2'
+              }
+            ]
+          },
+          {
+            id: '2',
+            path: '/projects',
+            title: 'Projects',
+            children: [],
+            tasks: [
+              {
+                id: '3',
+                path: '/projects/project1',
+                title: 'Project 1'
+              },
+              {
+                id: '4',
+                path: '/projects/project2',
+                title: 'Project 2'
+              }
+            ]
+          }
+        ],
+        tasks: [
+          {
+            id: '3',
+            path: '/projects/project1',
+            title: 'Project 1'
+          },
+          {
+            id: '4',
+            path: '/projects/project2',
+            title: 'Project 2'
+          }
+        ]
+      }
+    ]
+    */
+    this.tasksGroupsService.fetchRouteMap().subscribe((routeMap: RouterMap) => {
+      const group: TasksGroup = TasksGroup.fromResponse(routeMap)
+      this.groups = (group.tasks.length > 0) ? [group] : group.children;
 
-      label: "Documents",
-      data: "Documents Folder",
-      expandedIcon: "pi pi-folder-open",
-      collapsedIcon: "pi pi-folder",
-      expanded: true, // This expands the node by default
-      children: [
-        {
-          label: "Work",
-          data: "Work Folder",
-          expandedIcon: "pi pi-folder-open",
-          collapsedIcon: "pi pi-folder",
-          expanded: true, // Expand this child node by default
-          children: [
-            {
-              label: "Report.docx",
-              icon: "pi pi-file",
-              data: "Report Document",
-              selectable: true
-            },
-            {
-              label: "Presentation.pptx",
-              icon: "pi pi-file",
-              data: "Presentation File",
-              selectable: true
-            }
-          ]
-        },
-        {
-          label: "Personal",
-          data: "Personal Folder",
-          expandedIcon: "pi pi-folder-open",
-          collapsedIcon: "pi pi-folder",
-          expanded: true, // Expand this child node by default
-          children: [
-            {
-              label: "Resume.docx",
-              icon: "pi pi-file",
-              data: "Resume Document"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      label: "Pictures",
-      data: "Pictures Folder",
-      expandedIcon: "pi pi-folder-open",
-      collapsedIcon: "pi pi-folder",
-      expanded: true,
-      children: [
-        {
-          label: "Vacation",
-          data: "Vacation Pictures",
-          expandedIcon: "pi pi-folder-open",
-          collapsedIcon: "pi pi-folder",
-          expanded: true,
-          children: [
-            {
-              label: "Beach.png",
-              icon: "pi pi-image",
-              data: "Beach Photo"
-            },
-            {
-              label: "Mountain.png",
-              icon: "pi pi-image",
-              data: "Mountain Photo"
-            }
-          ]
-        }
-      ]
-    }
-  ];
-
-  constructor() { }
-
-  ngOnInit(): void { }
+    });
+  }
 
   collapseAll() {
     // Logic to collapse all tree nodes
-    this.tasks.forEach(node => this.collapseNode(node));
   }
 
   collapseNode(node: TreeNode) {
@@ -107,6 +182,10 @@ export class TasksGroupsLayoutComponent implements OnInit {
     if (node.children) {
       node.children.forEach(child => this.collapseNode(child));
     }
+  }
+
+  onSelectedTask(task: Task) {
+    this.selectedTask = task;
   }
 
 }

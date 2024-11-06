@@ -1,2 +1,2 @@
-export * from "./express-http-adapter";
-export * from "./express-platform-factory";
+export * from "./browser-http-adapter";
+export * from "./browser-platform-factory";

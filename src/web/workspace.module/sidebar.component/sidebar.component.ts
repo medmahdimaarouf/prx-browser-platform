@@ -57,17 +57,12 @@ export class SidebarComponent implements OnInit {
         },
         {
           icon: 'pi pi-bolt',
-          title: 'Processing',
+          title: 'Workers',
           link: ['task-manager','workers'] // Assuming no direct link
         },
         {
-          icon: 'pi pi-hourglass',
-          title: 'In Queue',
-          link: [] // Assuming no direct link
-        },
-        {
           icon: 'pi pi-calendar',
-          title: 'Scheduled',
+          title: 'Schedule',
           link: [] // Assuming no direct link
         }
       ]
@@ -116,22 +111,18 @@ export class SidebarComponent implements OnInit {
         {
           icon: 'pi pi-prime',
           title: 'PrimeIcons',
-          link: ['/utilities/icons']
         },
         {
           icon: 'pi pi-palette',
           title: 'Colors',
-          link: ['/utilities/colors']
         },
         {
           icon: 'pi pi-desktop',
           title: 'PrimeFlex',
-          link: ['https://www.primefaces.org/primeflex/']
         },
         {
           icon: 'pi pi-pencil',
           title: 'Figma',
-          link: ['https://www.figma.com/file/lKooXEoqqWz7PBYwJ7B8QS/Preview-%7C-Diamond-2022?node-id=271%3A12531']
         }
       ]
     },

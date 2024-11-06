@@ -14,11 +14,13 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TabViewModule } from 'primeng/tabview';
 import { TagModule } from 'primeng/tag';
 import { SplitButtonModule } from 'primeng/splitbutton';
+import { TasksGroupComponent } from './tasks-group.component/tasks-group.component';
 
 
 @NgModule({
   declarations: [
-    TasksGroupsLayoutComponent
+    TasksGroupsLayoutComponent,
+    TasksGroupComponent
   ],
   imports: [
     CommonModule,

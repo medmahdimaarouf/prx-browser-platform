@@ -25,7 +25,7 @@
     <table role="table" class="p-datatable-table" style="width: 100%;">
 
       <thead role="rowgroup" class="p-datatable-thead">
-        <tr class="ng-star-inserted">
+        <tr>
           <th>Task title</th>
           <th>User</th>
           <th>Status</th>
@@ -33,13 +33,11 @@
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody role="rowgroup" class="p-element p-datatable-tbody">
-        <tr prowgroupheader="" class="p-rowgroup-header p-element ng-star-inserted" style="top: 48px;">
-          <td colspan="5" style="min-width: 200px;"><img width="32" style="vertical-align: middle;"
-              src="assets/demo/images/avatar/amyelsner.png" alt="Amy Elsner"><span class="font-bold ml-2">Amy
-              Elsner</span></td>
+      <tbody role="rowgroup" class="p-datatable-tbody">
+        <tr class="p-rowgroup-header" style="top: 48px;">
+          <td colspan="5" style="min-width: 200px;"><span class="font-bold ml-2">Processing</span></td>
         </tr>
-        <tr class="ng-star-inserted">
+        <tr>
           <td style="min-width: 200px;"> Josephine Darakjy </td>
           <td style="min-width: 200px;"><img src="assets/demo/images/flag/flag_placeholder.png" width="30"
               class="flag flag-eg"><span class="image-text" style="margin-left: .5em;">User name</span></td>
@@ -47,7 +45,44 @@
           <td style="min-width: 200px;"> 2019-02-09 </td>
           <td style="min-width: 200px;">
             <a type="button" [routerLink]="['workers-id']"
-              class="p-element p-ripple  p-button-success p-button-outlined p-button p-component p-button-icon-only"><span
+              class="p-ripple  p-button-success p-button-outlined p-button p-component p-button-icon-only"><span
+                class="p-button-icon pi pi-eye"></span><span class="p-ink"
+                style="height: 33px; width: 33px; top: 1.03125px; left: 0.5625px;"></span></a>
+          </td>
+        </tr>
+        <tr class="p-rowgroup-header" style="top: 48px;">
+          <td colspan="5" style="min-width: 200px;"><span class="font-bold ml-2">Scheduled</span></td>
+        </tr>
+        <tr>
+          <td style="min-width: 200px;"> Josephine Darakjyssssssssssssssss </td>
+          <td style="min-width: 200px;"><img src="assets/demo/images/flag/flag_placeholder.png" width="30"
+              class="flag flag-eg"><span class="image-text" style="margin-left: .5em;">User name</span></td>
+          <td style="min-width: 200px;"><span class="customer-badge status-proposal">proposal</span></td>
+          <td style="min-width: 200px;"> 2019-02-09 </td>
+          <td style="min-width: 200px;">
+            <a type="button" [routerLink]="['workers-id']"
+              class="p-ripple  p-button-success p-button-outlined p-button p-component p-button-icon-only"><span
+                class="p-button-icon pi pi-eye"></span><span class="p-ink"
+                style="height: 33px; width: 33px; top: 1.03125px; left: 0.5625px;"></span></a>
+
+            <a type="button" [routerLink]="['workers-id']"
+              class="p-ripple  p-button-danger p-button-outlined p-button p-component p-button-icon-only" style="margin-left: 12px;"><span
+                class="p-button-icon pi pi-stop"></span><span class="p-ink"
+                style="height: 33px; width: 33px; top: 1.03125px; "></span></a>
+          </td>
+        </tr>
+        <tr class="p-rowgroup-header" style="top: 48px;">
+          <td colspan="5" style="min-width: 200px;"><span class="font-bold ml-2">In Quee</span></td>
+        </tr>
+        <tr>
+          <td style="min-width: 200px;"> Josephine Darakjy </td>
+          <td style="min-width: 200px;"><img src="assets/demo/images/flag/flag_placeholder.png" width="30"
+              class="flag flag-eg"><span class="image-text" style="margin-left: .5em;">User name</span></td>
+          <td style="min-width: 200px;"><span class="customer-badge status-proposal">proposal</span></td>
+          <td style="min-width: 200px;"> 2019-02-09 </td>
+          <td style="min-width: 200px;">
+            <a type="button" [routerLink]="['workers-id']"
+              class="p-ripple  p-button-success p-button-outlined p-button p-component p-button-icon-only"><span
                 class="p-button-icon pi pi-eye"></span><span class="p-ink"
                 style="height: 33px; width: 33px; top: 1.03125px; left: 0.5625px;"></span></a>
           </td>
