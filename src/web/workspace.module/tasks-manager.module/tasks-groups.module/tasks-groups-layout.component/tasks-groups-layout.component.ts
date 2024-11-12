@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TreeNode } from 'primeng/api';
-import { TasksGroup, Task } from '../tasks-group.component/tasks-group.component';
+import { Task, TasksGroup } from 'src/web/entities';
 import { TasksGroupsService } from 'src/web/services/tasks-groups.service/tasks-groups.service';
-import { RouterMap } from '@proxtractor/core';
 
 @Component({
   selector: 'prx-tasks-groups-layout',
@@ -12,7 +12,8 @@ import { RouterMap } from '@proxtractor/core';
 export class TasksGroupsLayoutComponent implements OnInit {
   @Input() groups: Array<TasksGroup> = new Array();
   selectedTask: Task | undefined = undefined;
-  constructor(private tasksGroupsService: TasksGroupsService) { }
+  activeTaskTabIndex: number = 0;
+  constructor(private tasksGroupsService: TasksGroupsService, private router: Router) { }
 
   ngOnInit(): void {
     /*
@@ -166,8 +167,8 @@ export class TasksGroupsLayoutComponent implements OnInit {
       }
     ]
     */
-    this.tasksGroupsService.fetchRouteMap().subscribe((routeMap: RouterMap) => {
-      const group: TasksGroup = TasksGroup.fromResponse(routeMap)
+    this.tasksGroupsService.getTasksGroups().subscribe((tasksGroup: TasksGroup) => {
+      const group: TasksGroup = TasksGroup.fromResponse(tasksGroup)
       this.groups = (group.tasks.length > 0) ? [group] : group.children;
 
     });
@@ -188,4 +189,10 @@ export class TasksGroupsLayoutComponent implements OnInit {
     this.selectedTask = task;
   }
 
+  onTaskRunRequested(task: Task) {
+    this.tasksGroupsService.runTask(task.path).subscribe(res => {
+      // Logic to request the task to run and handle the response
+      this.router.navigate(['/task-manager', 'workers', res.id])
+    });
+  }
 }

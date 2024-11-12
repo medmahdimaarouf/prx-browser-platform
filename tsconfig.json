@@ -23,10 +23,9 @@
     }
   },
   "exclude": [
-    "src/tests",
+    "test",
     "src/**/*.spec.ts",
     "src/mocks",
-    "src/temp",
-    "test"
+    "src/temp"
   ]
 }

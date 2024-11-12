@@ -59,3 +59,19 @@ ul.tags-list li:hover {
   background-color: #d1e7ff;
   color: #034ea2;
 }
+
+
+
+
+
+
+.empty-tab{
+  display: flex;
+  padding: 3%;
+  gap: 12px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #ccc;
+}

@@ -19,7 +19,7 @@
     </ul>
   </div>
 </div>
-<div>
+<div *ngIf="worker">
   <div class="flex justify-content-between align-items-center">
     <div class="flex flex-1 gap-2 align-items-center">
       <svg style="width: 56px;height:auto" class="w-4rem h-4rem" viewBox="0 0 1024 1024" class="icon" version="1.1"
@@ -33,9 +33,9 @@
       </svg>
       <div>
 
-        <span class="text-xl font-bold" style="width: 100%;">Task ttile of mukti</span>
-        <span class="block">version : 1.0</span>
-        <span class="block">Data Collection : list-all-products<i style="padding-left: 6px;"
+        <span class="text-xl font-bold" style="width: 100%;">{{worker.task.title}}</span>
+        <span class="block">version : {{worker.task.version}}</span>
+        <span class="block">Data Collection : {{worker.task.dataSetName}}<i style="padding-left: 6px;"
             class="icon p-icon pi pi-directions"></i></span>
       </div>
     </div>
@@ -43,36 +43,23 @@
     </div>
   </div>
   <div class="text-900 font-bold text-2xl mb-2 mt-2">Description</div>
-  <p class="line-height-3 text-600 p-0 mx-0 mt-0 mb-4">Volutpat maecenas volutpat blandit aliquam etiam erat velit
-    scelerisque in. Duis ultricies lacus sed turpis tincidunt id. Sed tempus urna et pharetra. Metus vulputate eu
-    scelerisque felis imperdiet proin fermentum. Venenatis urna cursus eget nunc scelerisque viverra mauris in.
-    Viverra justo nec ultrices dui sapien eget mi proin. Laoreet suspendisse interdum consectetur libero id
-    faucibus.</p>
+  <p class="line-height-3 text-600 p-0 mx-0 mt-0 mb-4">{{worker.task.description}}</p>
 </div>
-<p-tabView>
-  <p-tabPanel header="Readme">
-    <p>
-      T1
-    </p>
+<p-tabView *ngIf="worker" [(activeIndex)]="activeWorkerTabIndex">
+  <p-tabPanel header="Runtime log">
+    <prx-worker-logger *ngIf="activeWorkerTabIndex == 0" [workerId]="worker.id"></prx-worker-logger>
   </p-tabPanel>
-  <p-tabPanel header="Input Schema">
-    <p>
-      T2
-    </p>
+  <p-tabPanel header="Input Data">
+    <div *ngIf="activeWorkerTabIndex == 1">
+      Input data
+    </div>
   </p-tabPanel>
-  <p-tabPanel header="Output schema">
-    <p>
-      At vero eos et accusamus et iusto odio dignissimos...
-    </p>
+  <p-tabPanel header="Output Data">
+    <div *ngIf="activeWorkerTabIndex == 2">
+      <prx-task-worker-dataset></prx-task-worker-dataset>
+    </div>
   </p-tabPanel>
-  <p-tabPanel header="Data Queries (New)">
-    <p>
-      At vero eos et accusamus et iusto odio dignissimos...
-    </p>
-  </p-tabPanel>
-  <p-tabPanel header="Playbook">
-    <p>
-      At vero eos et accusamus et iusto odio dignissimos...
-    </p>
+  <p-tabPanel header="Settings">
+
   </p-tabPanel>
 </p-tabView>

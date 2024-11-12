@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task>
+  <metadata>
+    <meta type="title">Delay 1 min </meta>
+    <meta type="version">1.0</meta>
+    <meta type="description">
+      Delay for 1 minute , this task used for testing browser platform .
+    </meta>
+  </metadata>
+  <playbook>
+    <delay label="delay 60 seconds" amount="6000"></delay>
+  </playbook>
+</task>

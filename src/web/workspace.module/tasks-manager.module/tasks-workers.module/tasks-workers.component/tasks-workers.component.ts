@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-export interface TasksWorker{
+import { TaskWorker, WorkerStatus } from 'src/web/entities';
+import { WorkersService } from 'src/web/services/workers.service/workers.service';
 
-}
 @Component({
   selector: 'prx-tasks-workers',
   templateUrl: './tasks-workers.component.html',
@@ -9,10 +9,16 @@ export interface TasksWorker{
 })
 export class TasksWorkersComponent implements OnInit {
 
-  workers:Array<TasksWorker> = new Array<TasksWorker>();
-  constructor() { }
+  workers: Array<TaskWorker> = new Array<TaskWorker>();
+  constructor(private workersService: WorkersService) { }
 
   ngOnInit(): void {
+    this.workersService.getWorkers().subscribe((workers: Array<TaskWorker>) => {
+      this.workers = workers;
+    });
   }
 
+  filterWorkers(status:WorkerStatus): Array<TaskWorker> {
+    return this.workers.filter(w => w.status === status)
+  }
 }
