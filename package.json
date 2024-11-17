@@ -18,8 +18,9 @@
     "ng:build:watch": "ng build --watch --configuration development",
     "ng:test": "ng test",
     "tsc": "tsc -p tsconfig.json",
+    "prx:build": "tsc -p tsconfig.json",
+    "prx:build:watch": "tsc -p tsconfig.json --watch",
     "build": "tsc -p tsconfig.json && ng build",
-    "build:watch": "tsc -p tsconfig.json --watch",
     "nodemon:test": "nodemon dist/test/index.js",
     "link": "npm link @proxtractor/core @proxtractor/common",
     "test": "npx ts-node test"
