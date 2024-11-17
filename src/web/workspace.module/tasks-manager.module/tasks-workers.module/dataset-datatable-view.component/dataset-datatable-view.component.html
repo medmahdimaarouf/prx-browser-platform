@@ -1,0 +1,30 @@
+<table role="table" class="p-datatable-table">
+  <thead role="rowgroup" class="p-datatable-thead">
+    <tr class="ng-star-inserted">
+      <th *ngFor="let header of dynamicHeaders">
+        <div class="flex justify-content-between align-items-center">
+          {{ header }}
+        </div>
+      </th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup" class="p-element p-datatable-tbody">
+    <tr class="ng-star-inserted" *ngFor="let row of data">
+      <td *ngFor="let key of dynamicHeaders">
+        <ng-container *ngIf="isObject(row[key]); else primitiveContent">
+          <div *ngFor="let subKey of getObjectKeys(row[key])">
+            <strong>{{ subKey }}:</strong> {{ row[key][subKey] }}
+          </div>
+        </ng-container>
+        <ng-template #primitiveContent>
+          <ng-container *ngIf="isArray(row[key]); else displayPrimitive">
+            <ul>
+              <li *ngFor="let item of row[key]">{{ item }}</li>
+            </ul>
+          </ng-container>
+          <ng-template #displayPrimitive>{{ row[key] }}</ng-template>
+        </ng-template>
+      </td>
+    </tr>
+  </tbody>
+</table>

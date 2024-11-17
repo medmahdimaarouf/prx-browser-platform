@@ -18,7 +18,6 @@ export class WorkersService {
 
   getWorkerById(workerId: string): Observable<TaskWorker> {
     return this.http.get(`/api/workers/${workerId}`, { responseType: 'json' }).pipe(map(res => (res as any).data))
-
   }
 
   log(workerId: string): Observable<any> {

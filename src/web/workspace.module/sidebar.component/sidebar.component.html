@@ -29,7 +29,7 @@
   <div class="layout-menu-container">
     <ul class="layout-menu">
       <prx-sidebar-menu-item *ngFor="let menuItem of menuItems;let i = index" [index]="i" [title]="menuItem.title"
-        [icon]="menuItem.icon" [children]="menuItem.children"
+        [icon]="menuItem.icon" [link]="menuItem.link" [children]="menuItem.children"
         [separated]="i != menuItems.length - 1"></prx-sidebar-menu-item>
     </ul>
   </div>

@@ -91,16 +91,14 @@ export class BrowserHttpAdapter extends HttpAdapter {
         if (taskWorker.dataSetAdapter) {
           if (taskWorker.template.dataset && taskWorker.template.dataset.length > 0)
             taskWorker.dataSetAdapter.getDataset(taskWorker.template.dataset).then(dataset => {
-              dataset?.get().then(dataModel => {
-                return ResponseFactory.bind(res).success(dataModel?.value || []);
+              dataset?.get().then((dataModel:any) => {
+                return ResponseFactory.bind(res).success(Array.from(dataModel as Array<IDataModel>,e=>e.serialize()));
               }).catch(e => ResponseFactory.bind(res).error(e))
             }).catch(e => ResponseFactory.bind(res).error(e));
           else return ResponseFactory.bind(res).error(new Error('Task worker dataset not found'));
-        }
-        return ResponseFactory.bind(res).error(new Error('Task worker dataset adapter not found'));
+        } else return ResponseFactory.bind(res).error(new Error('Task worker dataset adapter not found'));
       }
-      else
-        return ResponseFactory.bind(res).error(new Error('Task worker not found'));
+      else return ResponseFactory.bind(res).error(new Error('Task worker not found'));
     })
 
     return roote;

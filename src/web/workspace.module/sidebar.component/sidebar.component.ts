@@ -47,108 +47,34 @@ export class SidebarComponent implements OnInit {
       ]
     },
     {
-      icon: 'pi pi-check-square',
-      title: 'Tasks',
-      children: [
-        {
-          icon: 'pi pi-sitemap',
-          title: 'Groups',
-          link: ['/task-manager']
-        },
-        {
-          icon: 'pi pi-bolt',
-          title: 'Workers',
-          link: ['task-manager','workers'] // Assuming no direct link
-        },
-        {
-          icon: 'pi pi-calendar',
-          title: 'Schedule',
-          link: [] // Assuming no direct link
-        }
-      ]
+      icon: 'pi pi-sitemap',
+      title: 'Groups',
+      link: ['/task-manager']
     },
-    /*{
+    {
       icon: 'pi pi-bolt',
       title: 'Workers',
-      children: [
-        {
-          icon: 'pi pi-bolt',
-          title: 'Processing',
-          link: [] // Assuming no direct link
-        },
-        {
-          icon: 'pi pi-hourglass',
-          title: 'In Queue',
-          link: [] // Assuming no direct link
-        },
-        {
-          icon: 'pi pi-calendar',
-          title: 'Scheduled',
-          link: [] // Assuming no direct link
-        }
-      ]
-    },*/
-
+      link: ['/task-manager', 'workers'] // Assuming no direct link
+    },
+    {
+      icon: 'pi pi-calendar',
+      title: 'Schedules',
+      link: ['/schedules'] // Assuming no direct link
+    },
     {
       icon: 'pi pi-desktop',
       title: 'Agents',
-      children: [
-        {
-          icon: 'pi pi-wrench',
-          title: 'Manage',
-          link:['/agents']
-        },
-        {
-          icon: 'pi pi-shopping-bag',
-          title: 'Agents Store',
-        },
-      ]
+      link: ['/agents']
     },
     {
       icon: 'pi pi-folder',
       title: 'Storage',
-      children: [
-        {
-          icon: 'pi pi-prime',
-          title: 'PrimeIcons',
-        },
-        {
-          icon: 'pi pi-palette',
-          title: 'Colors',
-        },
-        {
-          icon: 'pi pi-desktop',
-          title: 'PrimeFlex',
-        },
-        {
-          icon: 'pi pi-pencil',
-          title: 'Figma',
-        }
-      ]
+      link: ['/agents']
     },
     {
       icon: 'pi pi-server',
       title: 'Data Sources',
-      children: [
-        {
-          icon: 'pi pi-globe',
-          title: 'Landing',
-          link: ['/landing']
-        },
-        {
-          icon: 'pi pi-user',
-          title: 'Auth',
-          children: [
-            {
-              icon: 'pi pi-sign-in',
-              title: 'Login',
-              link: ['/auth/login']
-            },
-            // ... other auth items
-          ]
-        },
-        // ... other data source items
-      ]
+      link: ['/data-sources']
     },
 
     {
