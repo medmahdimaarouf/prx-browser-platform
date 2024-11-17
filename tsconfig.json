@@ -19,13 +19,9 @@
     "noFallthroughCasesInSwitch": false,
     "paths": {
       "@proxtractor/core": ["node_modules/@proxtractor/core/dist"],
-      "@proxtractor/common": ["node_modules/@proxtractor/common/dist"]
+      "@proxtractor/common": ["node_modules/@proxtractor/common/dist"],
+      "@proxtractor/mongo-dataset": ["file:@proxtractor/mongo-dataset/dist"]
     }
   },
-  "exclude": [
-    "test",
-    "src/**/*.spec.ts",
-    "src/mocks",
-    "src/temp"
-  ]
+  "exclude": ["test", "src/**/*.spec.ts", "src/mocks", "src/temp"]
 }

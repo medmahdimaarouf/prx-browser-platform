@@ -74,6 +74,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
+    "ngx-json-viewer": "^3.2.1",
     "prettier": "^2.3.2",
     "primeng": "^14.2.3",
     "source-map-support": "^0.5.20",
