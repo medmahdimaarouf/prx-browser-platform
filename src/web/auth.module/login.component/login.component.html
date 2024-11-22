@@ -1,0 +1,59 @@
+<div class="flex h-screen">
+  <div class="w-full lg:w-4 h-full text-center px-6 py-6 flex flex-column justify-content-between">
+    <img alt="diamond-layout" class="h-12rem mt-12" src="assets/images/prx-logo-dark.svg">
+    <form [formGroup]="signInForm">
+      <div class="flex flex-column align-items-center gap-4">
+        <div class="mb-3">
+          <h2>Login to your account</h2>
+          <p>Forgot password? <a class="text-primary hover:underline cursor-pointer font-medium">Click here</a> to
+            reset.
+          </p>
+        </div>
+        <div>
+          <input type="email" placeholder="Email" name="username" formControlName="username" class="p-inputtext w-20rem"
+            [ngClass]="{'ng-dirty':isSubmitted && f.username.invalid}">
+          <div *ngIf="isSubmitted && f.username.invalid" style="text-align: left;font-size:12px;color:#f44336">
+            <span *ngIf="f.username.errors?.required">Email is required</span>
+            <span *ngIf="f.username.errors?.notFound">invalid identifient</span>
+          </div>
+        </div>
+        <div class="p-password p-inputwrapper">
+          <div>
+            <input type="password" name="password" formControlName="password"
+              class="p-inputtext w-20rem p-password-input" placeholder="Password"
+              [ngClass]="{'ng-dirty':isSubmitted && f.password.invalid}">
+            <div *ngIf="isSubmitted && f.password.invalid" style="text-align: left;font-size:12px;color:#f44336">
+              <span *ngIf="f.password.errors?.required">Password is required</span>
+              <span *ngIf="f.password.errors?.invalid">Password is invalid </span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class=" w-20rem p-button" (click)="onSubmit($event)">
+          <span class="p-button-label"> {{isLoading?'. . .':'Sign In'}}</span>
+        </button>
+      </div>
+    </form>
+    <p class="text-color-secondary font-semibold">A problem? <a
+        class="text-primary hover:underline cursor-pointer font-medium">Click here</a> and let us help you.
+    </p>
+  </div>
+  <div class="w-12 lg:flex flex-column justify-content-between align-items-center px-6 py-6 bg-cover bg-norepeat"
+    style="background-color:#2196F3">
+    <div class="flex flex-wrap w-12 align-items-center px-6 py-6 bg-cover ">
+      <div class="w-6 ">
+        <span class="block text-white text-7xl font-semibold">Access to your <br>Pro Extractor<br>Account</span>
+        <span class="block text-white text-3xl mt-4">Transform the way you work with smart automation that simplifies
+          tasks, boosts efficiency, and saves you time.</span>
+      </div>
+      <div class="w-6 px-6 py-6 align-items-center">
+        <img src="assets/images/data-processing.svg" style="min-width: 400px;">
+      </div>
+    </div>
+    <div class="flex align-items-center gap-5">
+      <span class="text-white font-semibold">ProXtractor: An innovative technology company focused on delivering
+        intelligent automation solutions.</span>
+      <a href="https://github.com/proxtractor"><i class="pi pi-github text-3xl p-1 text-white border-circle cursor-pointer"></i></a>
+      <!--<i class="pi pi-twitter text-3xl p-1 text-white border-circle cursor-pointer"></i>-->
+    </div>
+  </div>
+</div>

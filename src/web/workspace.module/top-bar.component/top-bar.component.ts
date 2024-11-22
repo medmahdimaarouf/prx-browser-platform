@@ -1,4 +1,8 @@
+import { AuthService } from 'src/web/services/auth.service/auth.service';
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { CacheService } from 'src/web/services/cache.service/cache.service';
+import { Router } from '@angular/router';
+import { User } from 'src/web/entities/user.entity';
 
 @Component({
   selector: 'prx-topbar',
@@ -15,10 +19,13 @@ export class TopBarComponent implements OnInit {
 
   inboxItems: Array<{ icon: string, title: string, link: string }> = [];
   notificationsItems: Array<{ icon: string, title: string, link: string }> = [];
-  constructor(private elementRef: ElementRef) { }
 
-  ngOnInit(): void {
+  get user(): User {
+    return this.cacheService.getUserProfile()!;
   }
+  constructor(private authService: AuthService, private cacheService: CacheService, private router: Router) { }
+
+  ngOnInit(): void { }
 
   @HostListener('document:click', ['$event.target'])
   onClick(targetElement: HTMLElement): void {
@@ -28,8 +35,6 @@ export class TopBarComponent implements OnInit {
       this.toggledInboxMenu = false;
       this.toggledNotificationMenu = false;  // close all other menus when clicking outside of them  }
     }
-
-
   }
 
   toggleNotificationsMenu(): void {
@@ -43,4 +48,8 @@ export class TopBarComponent implements OnInit {
     this.toggledNotificationMenu = false;
   }
 
+  onSignOut(): void {
+    this.authService.signOut();
+    this.router.navigate(['/auth']);
+  }
 }

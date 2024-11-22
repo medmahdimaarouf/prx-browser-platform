@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PlatformLayoutComponent } from './platform-layout.component/platform-layout.component';
+import { AuthentificatedGuard } from './guards/authentificated.guard/authentificated.guard';
 
 const routes: Routes = [
   {
@@ -10,7 +11,7 @@ const routes: Routes = [
   },
   {
     path: 'auth',
-    loadChildren: () => import('./authentification/authentification.module').then(m => m.AuthentificationModule)
+    loadChildren: () => import('./auth.module/auth.module').then(m => m.AuthModule)
   }
 ];
 

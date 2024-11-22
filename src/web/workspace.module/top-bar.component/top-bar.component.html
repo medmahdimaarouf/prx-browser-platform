@@ -2,13 +2,13 @@
   <div class="topbar-left"><a class="menu-button p-trigger"><i class="pi pi-chevron-left"></i></a><img
       alt="diamond-layout" class="horizontal-logo" src="assets/images/logo-light.svg"><span
       class="topbar-separator"></span>
-    <nav class="layout-breadcrumb">
+    <!--<nav class="layout-breadcrumb">
       <ol>
         <li class="ng-star-inserted">Pages</li>
         <li class="layout-breadcrumb-chevron ng-star-inserted"> / </li>
         <li class="ng-star-inserted">Crud</li>
       </ol>
-    </nav>
+    </nav>-->
     <img alt="diamond-layout" class="mobile-logo" src="assets/images/logo-light.svg">
   </div>
 
@@ -92,8 +92,14 @@
       </li>
       <li class="profile-item static sm:relative">
         <a>
-          <img src="https://ui-avatars.com/api/?name=John+Doe" alt="diamond-layout" class="profile-image">
-          <span class="profile-name">Amelia Stone</span>
+          <img src="https://ui-avatars.com/api/?name={{user.firstName}}+{{user.lastName}}" alt="diamond-layout"
+            class="profile-image">
+          <span class="profile-name">{{user.fullName}}</span>
+        </a>
+      </li>
+      <li class="static sm:relative" (click)="onSignOut()">
+        <a class="p-trigger">
+          <i class="pi pi-sign-out"></i>
         </a>
       </li>
     </ul>

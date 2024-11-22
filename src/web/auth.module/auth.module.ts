@@ -1,7 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LoginComponent } from './login.component/login.component';
-import { AuthentificationRoutingModule } from './authentification-routing.module';
+import { AuthRoutingModule } from './auth-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -9,7 +10,9 @@ import { AuthentificationRoutingModule } from './authentification-routing.module
   ],
   imports: [
     CommonModule,
-    AuthentificationRoutingModule
+    FormsModule,
+    ReactiveFormsModule,
+    AuthRoutingModule
   ]
 })
-export class AuthentificationModule { }
+export class AuthModule { }
