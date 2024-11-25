@@ -9,7 +9,6 @@ import { ApiResponse, SuccessApiResponse } from 'src/utils';
 export class PrxApiService {
 
   public static API_BASE_URL = 'http://api.proxtractor.com/api';
-
   constructor(public http: HttpClient) { }
 
   responsePipe = pipe(

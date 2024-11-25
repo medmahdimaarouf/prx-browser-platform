@@ -1,4 +1,4 @@
-.empty-tab{
+.empty-tab {
   display: flex;
   padding: 3%;
   gap: 12px;
@@ -9,3 +9,16 @@
   color: #ccc;
 }
 
+.worker-options {
+  display: flex;
+  align-items: center;
+  justify-items: center;
+  justify-content: center;
+  align-content: center;
+  cursor: pointer;
+  gap: 18px;
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}

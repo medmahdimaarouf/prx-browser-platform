@@ -18,7 +18,20 @@ export class TasksWorkersComponent implements OnInit {
     });
   }
 
-  filterWorkers(status:WorkerStatus): Array<TaskWorker> {
+  filterWorkers(status: WorkerStatus): Array<TaskWorker> {
     return this.workers.filter(w => w.status === status)
+  }
+
+  onStop(workerId:string): void {
+  }
+
+  onRestart(workerId:string): void {
+  }
+
+  onTerminate(workerId:string): void {
+  }
+
+  onStart(workerId:string): void {
+
   }
 }

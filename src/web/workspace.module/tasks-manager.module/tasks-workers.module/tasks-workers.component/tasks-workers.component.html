@@ -31,7 +31,7 @@
         <tr class="p-rowgroup-header" style="top: 48px;">
           <td colspan="5" style="min-width: 200px;"><span class="font-bold ml-2">Processing</span></td>
         </tr>
-        <ng-container *ngIf="filterWorkers(1).length >0;else empty">
+        <ng-container> <!-- *ngIf="filterWorkers(1).length >0;else empty"-->
           <tr *ngFor="let worker of filterWorkers(1)">
             <td style="min-width: 200px;"> {{worker.task.title}} </td>
             <td style="min-width: 200px;">
@@ -43,12 +43,44 @@
             </td>
             <td style="min-width: 200px;"> {{worker.createdAt | date:'dd/mm/yyyy hh:mm:ss'}} </td>
             <td style="min-width: 200px;">
-              <a type="button" [routerLink]="[worker.id]"
-                class="p-ripple  p-button-success p-button-outlined p-button p-component p-button-icon-only"><span
-                  class="p-button-icon pi pi-eye"></span><span class="p-ink"
-                  style="height: 33px; width: 33px; top: 1.03125px; left: 0.5625px;"></span></a>
+              <div class="worker-options">
+
+                <a (click)="onStart(worker.id)">
+                  <svg width="26px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 2v12s6.333-2.833 10.666-6C9.333 4.833 3 2 3 2z" fill="#228B22" overflow="visible"
+                      style="marker:none" color="#32CD32" />
+                  </svg>
+                </a>
+                <a (click)="onStop(worker.id)">
+                  <svg width="26px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M4 18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12z" fill="#E34234" />
+                  </svg>
+                </a>
+                <a [routerLink]="['task-manager','workers',worker.id]">
+                  <svg style="width: 26px;" fill="#000000" viewBox="0 0 36 36" version="1.1"
+                    preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <path d="M32,6H4A2,2,0,0,0,2,8V28a2,2,0,0,0,2,2H32a2,2,0,0,0,2-2V8A2,2,0,0,0,32,6Zm0,22H4V8H32Z"
+                      class="clr-i-outline clr-i-outline-path-1"></path>
+                    <path d="M9,14H27a1,1,0,0,0,0-2H9a1,1,0,0,0,0,2Z" class="clr-i-outline clr-i-outline-path-2"></path>
+                    <path d="M9,18H27a1,1,0,0,0,0-2H9a1,1,0,0,0,0,2Z" class="clr-i-outline clr-i-outline-path-3"></path>
+                    <path d="M9,22H19a1,1,0,0,0,0-2H9a1,1,0,0,0,0,2Z" class="clr-i-outline clr-i-outline-path-4"></path>
+                    <rect x="0" y="0" width="36" height="36" fill-opacity="0" />
+                  </svg>
+                </a>
+                <!--<a>
+                  <svg width="26px"  viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                    <svg width="800px" height="800px" viewBox="0 0 24 24" fill="red" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M19.207 6.207a1 1 0 0 0-1.414-1.414L12 10.586 6.207 4.793a1 1 0 0 0-1.414 1.414L10.586 12l-5.793 5.793a1 1 0 1 0 1.414 1.414L12 13.414l5.793 5.793a1 1 0 0 0 1.414-1.414L13.414 12l5.793-5.793z" fill=""/></svg>
+                  </svg>
+                </a>-->
+              </div>
+
             </td>
           </tr>
+
+
+
         </ng-container>
         <ng-template #empty>
           <tr>
