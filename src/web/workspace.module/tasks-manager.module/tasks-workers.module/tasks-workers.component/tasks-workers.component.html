@@ -31,7 +31,7 @@
         <tr class="p-rowgroup-header" style="top: 48px;">
           <td colspan="5" style="min-width: 200px;"><span class="font-bold ml-2">Processing</span></td>
         </tr>
-        <ng-container> <!-- *ngIf="filterWorkers(1).length >0;else empty"-->
+        <ng-container *ngIf="filterWorkers(1).length >0;else empty"> <!-- -->
           <tr *ngFor="let worker of filterWorkers(1)">
             <td style="min-width: 200px;"> {{worker.task.title}} </td>
             <td style="min-width: 200px;">
